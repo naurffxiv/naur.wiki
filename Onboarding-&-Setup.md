@@ -38,7 +38,7 @@ For a full list of available commands, run `make help`.
 | `make lint`         | Run linters for all services.                         |
 | `make format`       | Auto-fix linting and formatting issues.               |
 | `make troubleshoot` | Run health checks and diagnose environment issues.    |
-| `make aspire-run`   | Launch the full stack using .NET Aspire.              |
+| `make aspire-run`   | Launch the full stack using .NET Aspire. (Still not fully implemented)             |
 | `make clean`        | Remove build artifacts (node_modules, bin/obj, etc.). |
 
 
