@@ -22,6 +22,24 @@ This monorepo houses several interconnected services:
 - **[clearingway](https://github.com/naurffxiv/naur/wiki/clearingway)**: Go-based Discord role assignment service.
 - **[authingway](https://github.com/naurffxiv/naur/wiki/authingway)**: .NET Authentication service.
 
+## Pre-commit & Tooling
+
+We use **[prek](https://github.com/j178/prek)** to manage git hooks, ensuring code quality and consistency across the monorepo.
+
+### Setup
+
+Hooks are automatically installed during `make install`. You can run them manually at any time:
+
+```bash
+prek run
+```
+
+### Core Protections
+
+- **Global Hygiene**: The root `.pre-commit-config.yaml` enforces trailing whitespace removal, end-of-file fixers, and schema validation for YAML/JSON/TOML.
+- **Dependency Sync**: A dedicated check ensures that the top-level `dependencies.yml` stays perfectly synchronized with service manifests like `package.json`, `go.mod`, and `uv.lock`.
+- **Service-Specific Hooks**: Services define their own deep checks. For example, **moddingway** uses `uv-lock` and `ruff`, while **naurffxiv** enforces `eslint` and `prettier` standards.
+
 ## Key Documentation
 
 - **[Onboarding & Setup](https://github.com/naurffxiv/naur/wiki/Onboarding-&-Setup)**: Prerequisites, dependency installation, and `make` commands.
