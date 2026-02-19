@@ -22,7 +22,7 @@ If you have an existing local setup, follow these steps to transition:
    On Windows:
 
    ```bash
-   irm https://astral.sh/uv/install.ps1 | iex
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
    ```
 
    On Linux/macOS:
