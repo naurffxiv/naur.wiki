@@ -21,7 +21,7 @@ If you have an existing local setup, follow these steps to transition:
 
    On Windows:
 
-   ```powershell
+   ```bash
    irm https://astral.sh/uv/install.ps1 | iex
    ```
 
