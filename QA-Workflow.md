@@ -6,18 +6,18 @@ This document defines our "Quality-Gated" flow. To ensure our volunteer QA team'
 
 ## Technical Implementation
 
-The automation for this workflow is managed in the following files:
-
-- **Primary Workflow**: `.github/workflows/qa-checklist.yml`
-- **Shared Logic**: `.github/actions/shared.js`
-- **Checklist Poster**: `.github/actions/post-qa-checklist/index.js`
-- **Validator**: `.github/actions/validate-qa-checklist/validate.js`
-- **QA Reviewer Request**: `.github/actions/request-qa-review/index.js`
-- **Board Sync Workflow**: `.github/workflows/sync-pr-ticket-status.yml`
-- **Board Sync Logic**: `.github/actions/move-project-card/scripts/determine-status.sh`
-- **Checklist Template**: The canonical template lives in this file between the marker comments (see below). It must be published to the URL configured in `vars.QA_WIKI_URL` - the bot fetches from that URL at runtime, not from this file directly.
-- **Trigger**: The **Needs QA** checkbox is defined in `.github/pull_request_template.md`
-- **Branch Protection**: The `QA Approval Gate` status check (from `check-qa-approval`) must be added as a required status check in branch protection settings to enforce the 2-approval rule on QA PRs.
+| Component | File | Notes |
+| --------- | ---- | ----- |
+| Primary Workflow | `.github/workflows/qa-checklist.yml` | Orchestrates all QA automation jobs |
+| Shared Logic | `.github/actions/shared.js` | Utility functions and constants shared across all actions |
+| Checklist Poster | `.github/actions/post-qa-checklist/index.js` | Posts and manages the QA checklist comment on PRs |
+| Validator | `.github/actions/validate-qa-checklist/validate.js` | Validates checklist completion when PR is marked ready |
+| QA Reviewer Request | `.github/actions/request-qa-review/index.js` | Requests QA team review after code reviewer approves |
+| Board Sync Workflow | `.github/workflows/sync-pr-ticket-status.yml` | Syncs PR status to the project board |
+| Board Sync Logic | `.github/actions/move-project-card/scripts/determine-status.sh` | Determines which board column to move the card to |
+| Checklist Template | This file, between the marker comments (see below) | Must be published to `vars.QA_WIKI_URL` - the bot fetches from that URL at runtime, not from this file directly |
+| Trigger | `.github/pull_request_template.md` | The **Needs QA** checkbox |
+| Branch Protection | `QA Approval Gate` status check | Must be added as a required status check to enforce the 2-approval rule on QA PRs |
 
 ---
 
