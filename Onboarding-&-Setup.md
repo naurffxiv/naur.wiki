@@ -48,7 +48,7 @@ The repository is organized into services:
 
 | Service                | Language/Framework   | Primary Purpose                  | Key Features                                                     | Deployment           | Wiki                      |
 | :--------------------- | :------------------- | :------------------------------- | :--------------------------------------------------------------- | :------------------- | :------------------------ |
-| `services/naurffxiv`   | Node.js (Next.js 14) | Main web application             | MDX-based raid guides, Discord OAuth, role-based access control  | Netlify | [View](/wiki/naurffxiv/)  |
+| `services/naurffxiv`   | Node.js (Next.js 15) | Main web application             | MDX-based raid guides, Discord OAuth, role-based access control  | Netlify | [View](/wiki/naurffxiv/)  |
 | `services/moddingway`  | Python 3.x           | Discord moderation bot & Databse | Strike/exile/ban systems, PostgreSQL database, automated cleanup | -                    | [View](/wiki/moddingway)  |
 | `services/findingway`  | Go 1.2x              | Party Finder scraper             | Scrapes xivpf.com every 3 minutes, posts filtered listings       | -                    | [View](/wiki/findingway)  |
 | `services/clearingway` | Go 1.2x              | Discord Role Assigment           | FFLogs integration, role assignment based on parse data          | -                    | [View](/wiki/clearingway) |
