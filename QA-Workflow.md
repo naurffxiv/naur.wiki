@@ -189,14 +189,18 @@ If the checklist is too vague, do not approve the PR until it is clarified.
 
 ## Troubleshooting
 
-**Q: I checked "Needs QA" but the bot didn't post the template.**
+**Q: I checked "Needs QA" but the bot didn't post the template.**  
+
 A: The bot posts as soon as you check the box, but you must be in **Draft mode** - if you mark the PR as Ready for Review before filling out the checklist, validation will immediately fail and convert you back to Draft. If the comment still doesn't appear after checking the box in Draft, check that `vars.QA_WIKI_URL` is configured in the repository variables and that the "Post QA Checklist" action run succeeded. Still stuck? Ping @@Luna in Discord.
 
-**Q: Can I remove "Needs QA" after checking it?**
+**Q: Can I remove "Needs QA" after checking it?**  
+
 A: Yes. When you uncheck it, the bot archives the checklist comment in place rather than deleting it. If you re-check it later, the bot restores your checklist. If you want a clean slate instead, see the question below.
 
-**Q: I want a fresh template instead of my old checklist when I re-activate QA.**
+**Q: I want a fresh template instead of my old checklist when I re-activate QA.**  
+
 A: Before re-checking "Needs QA", check the "Request a fresh template" checkbox that appears in the archived comment. Then re-check "Needs QA" and the bot will post a clean template.
 
-**Q: QA found a bug. What now?**
+**Q: QA found a bug. What now?**  
+
 A: Fix the issue, re-test, and update your checklist if needed. Once the code reviewer re-approves, the bot will automatically re-request QA review.
