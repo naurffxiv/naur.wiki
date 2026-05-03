@@ -6,18 +6,18 @@ This document defines our "Quality-Gated" flow. To ensure our volunteer QA team'
 
 ## Technical Implementation
 
-| Component | File | Notes |
-| --------- | ---- | ----- |
-| Primary Workflow | `.github/workflows/qa-checklist.yml` | Orchestrates all QA automation jobs |
-| Shared Logic | `.github/actions/shared.js` | Utility functions and constants shared across all actions |
-| Checklist Poster | `.github/actions/post-qa-checklist/index.js` | Posts and manages the QA checklist comment on PRs |
-| Validator | `.github/actions/validate-qa-checklist/validate.js` | Validates checklist completion when PR is marked ready |
-| QA Reviewer Request | `.github/actions/request-qa-review/index.js` | Requests QA team review after code reviewer approves |
-| Board Sync Workflow | `.github/workflows/sync-pr-ticket-status.yml` | Syncs PR status to the project board |
-| Board Sync Logic | `.github/actions/move-project-card/scripts/determine-status.sh` | Determines which board column to move the card to |
-| Checklist Template | This file, between the marker comments (see below) | Must be published to `vars.QA_WIKI_URL` - the bot fetches from that URL at runtime, not from this file directly |
-| Trigger | `.github/pull_request_template.md` | The **Needs QA** checkbox |
-| Branch Protection | `QA Approval Gate` status check | Must be added as a required status check to enforce the 2-approval rule on QA PRs |
+| Component           | File                                                            | Notes                                                                                                           |
+| ------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Primary Workflow    | `.github/workflows/qa-checklist.yml`                            | Orchestrates all QA automation jobs                                                                             |
+| Shared Logic        | `.github/actions/shared.js`                                     | Utility functions and constants shared across all actions                                                       |
+| Checklist Poster    | `.github/actions/post-qa-checklist/index.js`                    | Posts and manages the QA checklist comment on PRs                                                               |
+| Validator           | `.github/actions/validate-qa-checklist/validate.js`             | Validates checklist completion when PR is marked ready                                                          |
+| QA Reviewer Request | `.github/actions/request-qa-review/index.js`                    | Requests QA team review after code reviewer approves                                                            |
+| Board Sync Workflow | `.github/workflows/sync-pr-ticket-status.yml`                   | Syncs PR status to the project board                                                                            |
+| Board Sync Logic    | `.github/actions/move-project-card/scripts/determine-status.sh` | Determines which board column to move the card to                                                               |
+| Checklist Template  | This file, between the marker comments (see below)              | Must be published to `vars.QA_WIKI_URL` - the bot fetches from that URL at runtime, not from this file directly |
+| Trigger             | `.github/pull_request_template.md`                              | The **Needs QA** checkbox                                                                                       |
+| Branch Protection   | `QA Approval Gate` status check                                 | Must be added as a required status check to enforce the 2-approval rule on QA PRs                               |
 
 ---
 
@@ -147,6 +147,60 @@ When reviewing a PR, please check that:
 
 If the checklist is too vague, do not approve the PR until it is clarified.
 
+## For QA Team Members
+
+### When Assigned to a PR
+
+1. **Checkout the PR branch locally**:
+
+   **Option A - GitHub CLI (recommended)**:
+
+   ```bash
+   gh pr checkout <PR_NUMBER>
+   ```
+
+   <!-- markdownlint-disable MD033 -->
+   <details>
+   <summary>Option B - Standard Git</summary>
+
+   ```bash
+   git fetch origin pull/<PR_NUMBER>/head:pr/<PR_NUMBER>
+   git checkout pr/<PR_NUMBER>
+   ```
+
+   </details>
+   <!-- markdownlint-enable MD033 -->
+
+2. **Review the developer's test checklist** in the PR comments to understand:
+   - What feature was implemented
+   - How the developer tested it
+   - What edge cases were considered
+
+   > If the checklist is vague or missing steps, ping the developer before testing, don't guess at intent.
+
+3. **Perform your own testing** based on the checklist:
+   - Follow the developer's test steps
+   - Test additional scenarios relevant to the feature (when in doubt, refer to the edge cases the developer listed)
+   - Test on the platforms listed below
+
+4. **Leave a detailed comment** on the PR with:
+   - What specific actions you performed
+   - What platforms/environments you tested on
+   - Any issues found, or confirmation that everything works
+
+### Testing Platforms
+
+Specify which platforms to test based on service:
+
+- **naurffxiv** (web): Chrome, Firefox, Safari
+- **Discord bots** (findingway, clearingway): Test in Discord server
+- **API services** (moddingway, authingway): Test via API calls
+
+### Approval Process
+
+- If everything works: Approve the PR
+- If issues found: Request changes with specific details about what failed
+
 ---
 
 <!-- DO NOT EDIT ANYTHING IN BETWEEN QA CHECKLIST TEMPLATE MARKERS. -->
@@ -189,18 +243,18 @@ If the checklist is too vague, do not approve the PR until it is clarified.
 
 ## Troubleshooting
 
-**Q: I checked "Needs QA" but the bot didn't post the template.**  
+**Q: I checked "Needs QA" but the bot didn't post the template.**
 
 A: The bot posts as soon as you check the box, but you must be in **Draft mode** - if you mark the PR as Ready for Review before filling out the checklist, validation will immediately fail and convert you back to Draft. If the comment still doesn't appear after checking the box in Draft, check that `vars.QA_WIKI_URL` is configured in the repository variables and that the "Post QA Checklist" action run succeeded. Still stuck? Ping @@Luna in Discord.
 
-**Q: Can I remove "Needs QA" after checking it?**  
+**Q: Can I remove "Needs QA" after checking it?**
 
 A: Yes. When you uncheck it, the bot archives the checklist comment in place rather than deleting it. If you re-check it later, the bot restores your checklist. If you want a clean slate instead, see the question below.
 
-**Q: I want a fresh template instead of my old checklist when I re-activate QA.**  
+**Q: I want a fresh template instead of my old checklist when I re-activate QA.**
 
 A: Before re-checking "Needs QA", check the "Request a fresh template" checkbox that appears in the archived comment. Then re-check "Needs QA" and the bot will post a clean template.
 
-**Q: QA found a bug. What now?**  
+**Q: QA found a bug. What now?**
 
 A: Fix the issue, re-test, and update your checklist if needed. Once the code reviewer re-approves, the bot will automatically re-request QA review.
