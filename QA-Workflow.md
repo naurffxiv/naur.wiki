@@ -246,7 +246,7 @@ Specify which platforms to test based on service:
 
 **Q: I checked "Needs QA" but the bot didn't post the template.**
 
-A: The bot posts as soon as you check the box, but you should be in **Draft mode** so you can fill it out before requesting review. If the comment still doesn't appear after checking the box in Draft, check that `vars.QA_WIKI_URL` is configured in the repository variables and that the "Post QA Checklist" action run succeeded. If you're still stuck, ping `@Luna` in Discord.
+A: The bot posts as soon as you check the box, but you should be in **Draft mode** so you can fill it out before requesting review. If the comment still doesn't appear after checking the box in Draft, check that `vars.QA_WIKI_URL` is configured in the repository variables and that the "Post QA Checklist" action run succeeded. If you're still stuck, ping `@@Luna` in Discord.
 
 **Q: Can I remove "Needs QA" after checking it?**
 
